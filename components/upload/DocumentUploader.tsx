@@ -1,9 +1,9 @@
-
 "use client";
 
 import { useState } from "react";
 import { parseDocx } from "@/lib/document-parser";
 import { useDataStore } from "@/store/data-store";
+import { mapParsedDocument } from "@/lib/map-document";
 
 export default function DocumentUploader() {
   const [error, setError] = useState("");
@@ -13,12 +13,13 @@ export default function DocumentUploader() {
     setFileName,
     setIsProcessing,
     isProcessing,
+    setExtractedData
   } = useDataStore();
 
-  async function handleFileChange(
-    event: React.ChangeEvent<HTMLInputElement>
-  ) {
+  async function handleFileChange(event: React.ChangeEvent<HTMLInputElement>) {
+    console.log("1. upload function triggered");
     const file = event.target.files?.[0];
+    console.log("2. selected file", file);
 
     if (!file) return;
 
@@ -28,15 +29,26 @@ export default function DocumentUploader() {
     setParsedDocument(null);
 
     try {
+      console.log("3. starting document parsing");
       const parsedData = await parseDocx(file);
 
-      setParsedDocument(parsedData);
+      console.log("parsed Data:", parsedData)
 
+// Save the complete parsed document
+setParsedDocument(parsedData);
+
+// Map extracted content into editable fields
+const mappedData = mapParsedDocument(parsedData);
+
+// Populate Zustand state
+setExtractedData(mappedData);
+
+console.log("Mapped editable data:", mappedData);
     } catch (err) {
       setError(
         err instanceof Error
           ? err.message
-          : "Something went wrong while parsing."
+          : "Something went wrong while parsing.",
       );
     } finally {
       setIsProcessing(false);
@@ -46,9 +58,7 @@ export default function DocumentUploader() {
 
   return (
     <div className="rounded-xl border bg-white p-6">
-      <h2 className="text-xl font-semibold">
-        Upload Document
-      </h2>
+      <h2 className="text-xl font-semibold">Upload Document</h2>
 
       <p className="mt-2 text-sm text-gray-500">
         Upload a structured Word document (.docx).
@@ -68,16 +78,10 @@ export default function DocumentUploader() {
         />
 
         {isProcessing && (
-          <p className="mt-4 text-sm text-blue-600">
-            Processing document...
-          </p>
+          <p className="mt-4 text-sm text-blue-600">Processing document...</p>
         )}
 
-        {error && (
-          <p className="mt-4 text-sm text-red-600">
-            {error}
-          </p>
-        )}
+        {error && <p className="mt-4 text-sm text-red-600">{error}</p>}
       </div>
     </div>
   );
