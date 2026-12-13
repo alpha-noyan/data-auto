@@ -1,8 +1,8 @@
 
 import { create } from "zustand";
+
 import {
   ExtractedDocument,
-  FAQ,
   initialDocumentData,
   ParsedDocument,
 } from "@/types/document";
@@ -14,6 +14,7 @@ interface DataStore {
   isProcessing: boolean;
 
   setExtractedData: (data: ExtractedDocument) => void;
+
   updateField: <K extends keyof ExtractedDocument>(
     field: K,
     value: ExtractedDocument[K]
@@ -21,17 +22,13 @@ interface DataStore {
 
   updateHero: (
     field: keyof ExtractedDocument["hero"],
-    value: string
+    value: ExtractedDocument["hero"][keyof ExtractedDocument["hero"]]
   ) => void;
 
-  updateFAQ: (
-    index: number,
-    field: keyof FAQ,
+  updateCTA: (
+    field: keyof ExtractedDocument["cta"],
     value: string
   ) => void;
-
-  addFAQ: () => void;
-  removeFAQ: (index: number) => void;
 
   setParsedDocument: (data: ParsedDocument | null) => void;
   setFileName: (name: string | null) => void;
@@ -67,34 +64,14 @@ export const useDataStore = create<DataStore>((set) => ({
       },
     })),
 
-  updateFAQ: (index, field, value) =>
+  updateCTA: (field, value) =>
     set((state) => ({
       extractedData: {
         ...state.extractedData,
-        faqs: state.extractedData.faqs.map((faq, i) =>
-          i === index ? { ...faq, [field]: value } : faq
-        ),
-      },
-    })),
-
-  addFAQ: () =>
-    set((state) => ({
-      extractedData: {
-        ...state.extractedData,
-        faqs: [
-          ...state.extractedData.faqs,
-          { question: "", answer: "" },
-        ],
-      },
-    })),
-
-  removeFAQ: (index) =>
-    set((state) => ({
-      extractedData: {
-        ...state.extractedData,
-        faqs: state.extractedData.faqs.filter(
-          (_, i) => i !== index
-        ),
+        cta: {
+          ...state.extractedData.cta,
+          [field]: value,
+        },
       },
     })),
 
@@ -113,7 +90,7 @@ export const useDataStore = create<DataStore>((set) => ({
         ...initialDocumentData,
         secondaryKeywords: [],
         hero: { ...initialDocumentData.hero },
-        faqs: [],
+        cta: { ...initialDocumentData.cta },
       },
       parsedDocument: null,
       fileName: null,

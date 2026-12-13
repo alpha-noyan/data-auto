@@ -53,8 +53,6 @@ export default function Home() {
           <ContentForm />
         </section>
 
-        <button className="btn">Send</button>
-
         <section className="rounded-xl border border-gray-200 bg-white p-6">
           <h2 className="text-lg font-semibold">
             Zustand State Preview

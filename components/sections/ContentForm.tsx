@@ -1,16 +1,15 @@
+
 "use client";
 
-import { useDataStore } from "@/store/data-store";
 import { useState } from "react";
+import { useDataStore } from "@/store/data-store";
 
 export default function ContentForm() {
   const {
     extractedData,
     updateField,
     updateHero,
-    updateFAQ,
-    addFAQ,
-    removeFAQ,
+    updateCTA,
   } = useDataStore();
 
   const [imagePreview, setImagePreview] = useState<string | null>(null);
@@ -45,93 +44,104 @@ export default function ContentForm() {
   const inputClass =
     "w-full rounded-lg border border-gray-300 bg-white px-3 py-2.5 text-sm outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100";
 
-  const labelClass = "mb-2 block text-sm font-medium text-gray-700";
+  const labelClass =
+    "mb-2 block text-sm font-medium text-gray-700";
 
   return (
     <div className="space-y-6">
-      {/* Primary Keyword */}
-      <div>
-        <label className={labelClass}>Primary Keyword</label>
 
-        <input
-          className={inputClass}
-          placeholder="Enter primary keyword"
-          value={extractedData.primaryKeyword}
-          onChange={(e) => updateField("primaryKeyword", e.target.value)}
-        />
-      </div>
-
-      {/* Secondary Keywords */}
-      <div>
-        <label className={labelClass}>Secondary Keywords</label>
-
-        <textarea
-          className={inputClass}
-          rows={4}
-          placeholder="Enter secondary keywords, one per line"
-          value={extractedData.secondaryKeywords.join("\n")}
-          onChange={(e) =>
-            updateField(
-              "secondaryKeywords",
-              e.target.value.split("\n").filter(Boolean),
-            )
-          }
-        />
-      </div>
-
-      {/* Meta Title */}
-      <div>
-        <label className={labelClass}>Meta Title</label>
-
-        <input
-          className={inputClass}
-          placeholder="Enter meta title"
-          value={extractedData.metaTitle}
-          onChange={(e) => updateField("metaTitle", e.target.value)}
-        />
-      </div>
-
-      {/* Meta Description */}
-      <div>
-        <label className={labelClass}>Meta Description</label>
-
-        <textarea
-          className={inputClass}
-          rows={3}
-          placeholder="Enter meta description"
-          value={extractedData.metaDescription}
-          onChange={(e) => updateField("metaDescription", e.target.value)}
-        />
-      </div>
-
-      {/* Hero Section */}
+      {/* SEO INFORMATION */}
       <div className="space-y-4 rounded-xl border border-gray-200 p-5">
-        <h2 className="text-lg font-semibold text-gray-900">Hero Section</h2>
+        <h2 className="text-lg font-semibold text-gray-900">
+          SEO Information
+        </h2>
+
+        <div>
+          <label className={labelClass}>Primary Keyword</label>
+          <input
+            className={inputClass}
+            placeholder="Enter primary keyword"
+            value={extractedData.primaryKeyword}
+            onChange={(e) =>
+              updateField("primaryKeyword", e.target.value)
+            }
+          />
+        </div>
+
+        <div>
+          <label className={labelClass}>Secondary Keywords</label>
+          <textarea
+            className={inputClass}
+            rows={4}
+            placeholder="Enter secondary keywords, one per line"
+            value={extractedData.secondaryKeywords.join("\n")}
+            onChange={(e) =>
+              updateField(
+                "secondaryKeywords",
+                e.target.value.split("\n").filter(Boolean)
+              )
+            }
+          />
+        </div>
+
+        <div>
+          <label className={labelClass}>Meta Title</label>
+          <input
+            className={inputClass}
+            placeholder="Enter meta title"
+            value={extractedData.metaTitle}
+            onChange={(e) =>
+              updateField("metaTitle", e.target.value)
+            }
+          />
+        </div>
+
+        <div>
+          <label className={labelClass}>Meta Description</label>
+          <textarea
+            className={inputClass}
+            rows={3}
+            placeholder="Enter meta description"
+            value={extractedData.metaDescription}
+            onChange={(e) =>
+              updateField("metaDescription", e.target.value)
+            }
+          />
+        </div>
+      </div>
+
+      {/* HERO SECTION */}
+      <div className="space-y-4 rounded-xl border border-gray-200 p-5">
+        <h2 className="text-lg font-semibold text-gray-900">
+          Hero Section
+        </h2>
 
         <div>
           <label className={labelClass}>Heading</label>
-
           <input
             className={inputClass}
             placeholder="Enter hero heading"
             value={extractedData.hero.heading}
-            onChange={(e) => updateHero("heading", e.target.value)}
+            onChange={(e) =>
+              updateHero("heading", e.target.value)
+            }
           />
         </div>
 
         <div>
-          <label className={labelClass}>Paragraph</label>
-
+          <label className={labelClass}>Description</label>
           <textarea
             className={inputClass}
             rows={4}
-            placeholder="Enter hero paragraph"
-            value={extractedData.hero.paragraph}
-            onChange={(e) => updateHero("paragraph", e.target.value)}
+            placeholder="Enter hero description"
+            value={extractedData.hero.description}
+            onChange={(e) =>
+              updateHero("description", e.target.value)
+            }
           />
         </div>
 
-        {/* Hero Image */}
+        {/* MANUAL HERO IMAGE UPLOAD */}
         <div>
           <label className={labelClass}>Hero Image</label>
 
@@ -184,55 +194,63 @@ export default function ContentForm() {
         </div>
       </div>
 
-      {/* FAQs */}
+      {/* CTA SECTION */}
       <div className="space-y-4 rounded-xl border border-gray-200 p-5">
-        <div className="flex items-center justify-between">
-          <h2 className="text-lg font-semibold text-gray-900">FAQs</h2>
+        <h2 className="text-lg font-semibold text-gray-900">
+          CTA Section
+        </h2>
 
-          <button
-            type="button"
-            onClick={addFAQ}
-            className="rounded-lg bg-blue-600 px-3 py-2 text-sm font-medium text-white hover:bg-blue-700"
-          >
-            + Add FAQ
-          </button>
+        <div>
+          <label className={labelClass}>CTA Heading</label>
+          <input
+            className={inputClass}
+            placeholder="Enter CTA heading"
+            value={extractedData.cta.heading}
+            onChange={(e) =>
+              updateCTA("heading", e.target.value)
+            }
+          />
         </div>
 
-        {extractedData.faqs.length === 0 && (
-          <p className="text-sm text-gray-500">No FAQs added yet.</p>
-        )}
+        <div>
+          <label className={labelClass}>CTA Description</label>
+          <textarea
+            className={inputClass}
+            rows={4}
+            placeholder="Enter CTA description"
+            value={extractedData.cta.description}
+            onChange={(e) =>
+              updateCTA("description", e.target.value)
+            }
+          />
+        </div>
 
-        {extractedData.faqs.map((faq, index) => (
-          <div key={index} className="space-y-3 rounded-lg bg-gray-50 p-4">
-            <div className="flex items-center justify-between">
-              <h3 className="text-sm font-semibold">FAQ {index + 1}</h3>
+        <div>
+          <label className={labelClass}>Button Text</label>
+          <input
+            className={inputClass}
+            placeholder="e.g. Contact Us"
+            value={extractedData.cta.buttonText}
+            onChange={(e) =>
+              updateCTA("buttonText", e.target.value)
+            }
+          />
+        </div>
 
-              <button
-                type="button"
-                onClick={() => removeFAQ(index)}
-                className="text-sm text-red-600 hover:text-red-700"
-              >
-                Remove
-              </button>
-            </div>
-
-            <input
-              className={inputClass}
-              placeholder="Question"
-              value={faq.question}
-              onChange={(e) => updateFAQ(index, "question", e.target.value)}
-            />
-
-            <textarea
-              className={inputClass}
-              rows={3}
-              placeholder="Answer"
-              value={faq.answer}
-              onChange={(e) => updateFAQ(index, "answer", e.target.value)}
-            />
-          </div>
-        ))}
+        <div>
+          <label className={labelClass}>Button URL</label>
+          <input
+            type="url"
+            className={inputClass}
+            placeholder="https://example.com/contact"
+            value={extractedData.cta.buttonUrl}
+            onChange={(e) =>
+              updateCTA("buttonUrl", e.target.value)
+            }
+          />
+        </div>
       </div>
+
     </div>
   );
 }

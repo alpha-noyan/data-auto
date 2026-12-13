@@ -1,20 +1,25 @@
 
-export interface FAQ {
-  question: string;
-  answer: string;
-}
-
 export interface ExtractedDocument {
+  // Yoast SEO fields
   primaryKeyword: string;
   secondaryKeywords: string[];
   metaTitle: string;
   metaDescription: string;
+
+  // ACF Hero Section
   hero: {
     heading: string;
-    paragraph: string;
+    description: string;
     image: File | null;
   };
-  faqs: FAQ[];
+
+  // ACF CTA Section
+  cta: {
+    heading: string;
+    description: string;
+    buttonText: string;
+    buttonUrl: string;
+  };
 }
 
 export const initialDocumentData: ExtractedDocument = {
@@ -22,12 +27,19 @@ export const initialDocumentData: ExtractedDocument = {
   secondaryKeywords: [],
   metaTitle: "",
   metaDescription: "",
+
   hero: {
     heading: "",
-    paragraph: "",
+    description: "",
     image: null,
   },
-  faqs: [],
+
+  cta: {
+    heading: "",
+    description: "",
+    buttonText: "",
+    buttonUrl: "",
+  },
 };
 
 export interface ParsedSection {
