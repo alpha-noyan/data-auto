@@ -1,5 +1,8 @@
 
 export interface ExtractedDocument {
+  pageTitle: string;
+  slug: string;
+
   // Yoast SEO fields
   primaryKeyword: string;
   secondaryKeywords: string[];
@@ -23,6 +26,9 @@ export interface ExtractedDocument {
 }
 
 export const initialDocumentData: ExtractedDocument = {
+  pageTitle: "",
+  slug: "",
+
   primaryKeyword: "",
   secondaryKeywords: [],
   metaTitle: "",

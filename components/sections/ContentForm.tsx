@@ -1,16 +1,10 @@
-
 "use client";
 
 import { useState } from "react";
 import { useDataStore } from "@/store/data-store";
 
 export default function ContentForm() {
-  const {
-    extractedData,
-    updateField,
-    updateHero,
-    updateCTA,
-  } = useDataStore();
+  const { extractedData, updateField, updateHero, updateCTA } = useDataStore();
 
   const [imagePreview, setImagePreview] = useState<string | null>(null);
 
@@ -44,17 +38,43 @@ export default function ContentForm() {
   const inputClass =
     "w-full rounded-lg border border-gray-300 bg-white px-3 py-2.5 text-sm outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100";
 
-  const labelClass =
-    "mb-2 block text-sm font-medium text-gray-700";
+  const labelClass = "mb-2 block text-sm font-medium text-gray-700";
 
   return (
     <div className="space-y-6">
+      {/* WORDPRESS PAGE DETAILS */}
+      <div className="space-y-4 rounded-xl border border-gray-200 p-5">
+        <h2 className="text-lg font-semibold text-gray-900">
+          WordPress Page Details
+        </h2>
+
+        <div>
+          <label className={labelClass}>Page Title</label>
+          <input
+            className={inputClass}
+            placeholder="Enter WordPress page title"
+            value={extractedData.pageTitle}
+            onChange={(e) => updateField("pageTitle", e.target.value)}
+          />
+        </div>
+
+        <div>
+          <label className={labelClass}>URL Slug</label>
+          <input
+            className={inputClass}
+            placeholder="e.g. addiction-treatment-norway"
+            value={extractedData.slug}
+            onChange={(e) => updateField("slug", e.target.value)}
+          />
+          <p className="mt-1 text-xs text-gray-500">
+            This will be used as the WordPress page URL slug.
+          </p>
+        </div>
+      </div>
 
       {/* SEO INFORMATION */}
       <div className="space-y-4 rounded-xl border border-gray-200 p-5">
-        <h2 className="text-lg font-semibold text-gray-900">
-          SEO Information
-        </h2>
+        <h2 className="text-lg font-semibold text-gray-900">SEO Information</h2>
 
         <div>
           <label className={labelClass}>Primary Keyword</label>
@@ -62,9 +82,7 @@ export default function ContentForm() {
             className={inputClass}
             placeholder="Enter primary keyword"
             value={extractedData.primaryKeyword}
-            onChange={(e) =>
-              updateField("primaryKeyword", e.target.value)
-            }
+            onChange={(e) => updateField("primaryKeyword", e.target.value)}
           />
         </div>
 
@@ -78,7 +96,7 @@ export default function ContentForm() {
             onChange={(e) =>
               updateField(
                 "secondaryKeywords",
-                e.target.value.split("\n").filter(Boolean)
+                e.target.value.split("\n").filter(Boolean),
               )
             }
           />
@@ -90,9 +108,7 @@ export default function ContentForm() {
             className={inputClass}
             placeholder="Enter meta title"
             value={extractedData.metaTitle}
-            onChange={(e) =>
-              updateField("metaTitle", e.target.value)
-            }
+            onChange={(e) => updateField("metaTitle", e.target.value)}
           />
         </div>
 
@@ -103,18 +119,14 @@ export default function ContentForm() {
             rows={3}
             placeholder="Enter meta description"
             value={extractedData.metaDescription}
-            onChange={(e) =>
-              updateField("metaDescription", e.target.value)
-            }
+            onChange={(e) => updateField("metaDescription", e.target.value)}
           />
         </div>
       </div>
 
       {/* HERO SECTION */}
       <div className="space-y-4 rounded-xl border border-gray-200 p-5">
-        <h2 className="text-lg font-semibold text-gray-900">
-          Hero Section
-        </h2>
+        <h2 className="text-lg font-semibold text-gray-900">Hero Section</h2>
 
         <div>
           <label className={labelClass}>Heading</label>
@@ -122,9 +134,7 @@ export default function ContentForm() {
             className={inputClass}
             placeholder="Enter hero heading"
             value={extractedData.hero.heading}
-            onChange={(e) =>
-              updateHero("heading", e.target.value)
-            }
+            onChange={(e) => updateHero("heading", e.target.value)}
           />
         </div>
 
@@ -135,9 +145,7 @@ export default function ContentForm() {
             rows={4}
             placeholder="Enter hero description"
             value={extractedData.hero.description}
-            onChange={(e) =>
-              updateHero("description", e.target.value)
-            }
+            onChange={(e) => updateHero("description", e.target.value)}
           />
         </div>
 
@@ -196,9 +204,7 @@ export default function ContentForm() {
 
       {/* CTA SECTION */}
       <div className="space-y-4 rounded-xl border border-gray-200 p-5">
-        <h2 className="text-lg font-semibold text-gray-900">
-          CTA Section
-        </h2>
+        <h2 className="text-lg font-semibold text-gray-900">CTA Section</h2>
 
         <div>
           <label className={labelClass}>CTA Heading</label>
@@ -206,9 +212,7 @@ export default function ContentForm() {
             className={inputClass}
             placeholder="Enter CTA heading"
             value={extractedData.cta.heading}
-            onChange={(e) =>
-              updateCTA("heading", e.target.value)
-            }
+            onChange={(e) => updateCTA("heading", e.target.value)}
           />
         </div>
 
@@ -219,9 +223,7 @@ export default function ContentForm() {
             rows={4}
             placeholder="Enter CTA description"
             value={extractedData.cta.description}
-            onChange={(e) =>
-              updateCTA("description", e.target.value)
-            }
+            onChange={(e) => updateCTA("description", e.target.value)}
           />
         </div>
 
@@ -231,9 +233,7 @@ export default function ContentForm() {
             className={inputClass}
             placeholder="e.g. Contact Us"
             value={extractedData.cta.buttonText}
-            onChange={(e) =>
-              updateCTA("buttonText", e.target.value)
-            }
+            onChange={(e) => updateCTA("buttonText", e.target.value)}
           />
         </div>
 
@@ -244,13 +244,10 @@ export default function ContentForm() {
             className={inputClass}
             placeholder="https://example.com/contact"
             value={extractedData.cta.buttonUrl}
-            onChange={(e) =>
-              updateCTA("buttonUrl", e.target.value)
-            }
+            onChange={(e) => updateCTA("buttonUrl", e.target.value)}
           />
         </div>
       </div>
-
     </div>
   );
 }

@@ -42,6 +42,9 @@ export function mapParsedDocument(
 ): ExtractedDocument {
   const sections = parsed.sections;
 
+  const pageTitle = findSection(sections, "Page Title");
+const slug = findSection(sections, "URL Slug", "Slug");
+
   // SEO Sections
   const primary = findSection(sections, "Primary Keyword");
   const secondary = findSection(sections, "Secondary Keywords");
@@ -64,6 +67,9 @@ export function mapParsedDocument(
   );
 
   return {
+    pageTitle: getText(pageTitle),
+  slug: getText(slug),
+
     // Yoast SEO
     primaryKeyword: getText(primary),
 
